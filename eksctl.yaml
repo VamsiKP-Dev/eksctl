@@ -3,10 +3,10 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
-  name : roboshop-dev
+  name : roboshop
   region: us-east-1
 managedNodeGroups:
-  - name: roboshop-dev-managed
+  - name: managed
     instanceTypes: ["t3.small","c3.large","c4.large","c5.large","c5d.large","c5n.large","c5a.large"]
     desiredCapacity: 2
     spot: true
