@@ -64,24 +64,10 @@ resource "terraform_data" "cluster_creation" {
     password = var.ssh_password
   }
 
-#   provisioner "remote-exec" {
-
-#     inline = [
-#       "eksctl create cluster -f /home/ec2-user/eksctl/eksctl.yaml"
-#     ]
-#     connection {
-#       type     = "ssh"
-#       host     = self.input.host
-#       user     = "ec2-user"
-#       password = self.input.password
-#     }
-#   }
-# }
-
-
   provisioner "remote-exec" {
     # when = destroy
     inline = [
+      "sudo cloud-init status --wait",
       "/usr/local/bin/eksctl create cluster -f /home/ec2-user/eksctl/eksctl.yaml"
     ]
     connection {
@@ -92,6 +78,7 @@ resource "terraform_data" "cluster_creation" {
     }
   }
 }
+
 
 # resource "terraform_data" "cluster_destroy" {
 #   input = {
